@@ -42,6 +42,14 @@ Mac 端根据系统提示授予屏幕录制权限。Windows 按 Esc 退出全屏
    - `stdio` 自适应 NDJSON、`Content-Length` 帧头、批量请求及无参数直连；本机回环 HTTP 端点带 Bearer 令牌鉴权与浏览器 `Origin` 跨站拦截。
    - 按 Agent 会话隔离 `requestId` 幂等空间，前台 `qa_act` 内置 3.5 秒协作租约锁防抢鼠标，只读观察与后台 `qa_terminal` / `qa_file` 支持跨 Agent 并行。
 
+## 0.9.2 前台鼠标与键盘调试
+
+两端更新后，在 Windows 开启「应用调试」或「应用和终端」。先用 `observe` 读取前台窗口，每一步只使用最新快照列出的动作。操作会移动真实鼠标或输入文字，请留意前台窗口。
+
+- **浏览器**支持 `ctrl+l`、`ctrl+t`、`ctrl+r`、`ctrl+tab`、`ctrl+shift+tab` 和 `alt+left/right` 等快捷键。Chrome 页面控件过多时，若能独立核实地址栏，可用 `focus_address` 聚焦，再按 `ctrl+a`、输入文字并按回车。此时可用的按键以窗口返回的列表为准。
+- **鼠标**需要 Windows 端允许截图。每次先截取当前窗口，再按预览图像素调用 `move` 悬停、`tap` 单击、`double_tap` 双击、`right_tap` 右击、`scroll` 滚动或 `drag` 拖动。拖动只在同一前台窗口内进行，参数为 `x1,y1,x2,y2`。截图超过 60 秒请重新获取。
+- **操作验证**可用 `-expect-title "Google 搜索"` 或 MCP 的 `expect.titleContains` 检查同一窗口标题是否变化并包含指定文字。还可核对控件文本、值或状态。收到 `unknown` 或 `unverified` 时先重新观察，避免重复提交。
+
 ## 应用、后台终端与 Workspace 文件沙箱
 
 仅在信任对端时选择「应用和终端」。此时 Windows 会打开可见的 PowerShell 状态窗口与红色停止提示条，Mac 侧多 Agent 可在本次会话中以普通用户权限后台静默执行命令（不抢夺当前前台测试窗口焦点、不作废 UI 快照），并在受控沙箱目录 `%LOCALAPPDATA%\Windows-use\Workspace` 内读写测试文件。只需要界面操作时请选择「应用调试」。
