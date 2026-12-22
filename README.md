@@ -1,6 +1,6 @@
 # Windows-use
 
-Windows 笔记本可以作为 Mac 的扩展屏，也可以主动共享应用、后台终端与受控文件沙箱给 Mac 调试。0.9.0 全面取消扩展屏的画面流量额度与单次时长限制，并通过**「通用 Agent Skills 标准层 + 全局 CLI + 多协议 MCP（`stdio` & `Streamable HTTP`）」三层统一架构**打通市面上所有 AI Coding Agent 与多智能体框架（包括 ZCode、DeepSeek Harness、Qoder、Claude Desktop / Code、Codex、Antigravity、Cursor、Windsurf、VS Code / Copilot、Zed、LangGraph 等）。
+Windows 笔记本可以作为 Mac 的扩展屏，也可以主动共享应用、后台终端与受控文件沙箱给 Mac 调试。从 0.9.0 起取消扩展屏的画面流量额度与单次时长限制，并通过**「通用 Agent Skills 标准层 + 全局 CLI + 多协议 MCP（`stdio` & `Streamable HTTP`）」三层统一架构**打通市面上所有 AI Coding Agent 与多智能体框架（包括 ZCode、DeepSeek Harness、Qoder、Claude Desktop / Code、Codex、Antigravity、Cursor、Windsurf、VS Code / Copilot、Zed、LangGraph 等）。
 
 | 设备 | 下载 | 要求 |
 | --- | --- | --- |
@@ -10,7 +10,7 @@ Windows 笔记本可以作为 Mac 的扩展屏，也可以主动共享应用、�
 
 [最新版本](https://github.com/corn12138/Windows-use/releases/latest) · [SHA-256 校验值](https://github.com/corn12138/Windows-use/releases/latest/download/SHA256SUMS.txt)
 
-公开 Mac 应用包采用匿名临时签名（未附带个人开发者身份或公证）；若本机钥匙串中已有 Apple Development 免费开发证书，使用本机签名固定应用身份后，后续跨版本升级即可持续沿用已授予的屏幕录制权限。请从本仓库核对下载来源和校验值，遵循设备的安全策略。
+公开 Mac 应用包采用匿名临时签名（未附带个人开发者身份或公证）；更新后，macOS 可能要求重新确认屏幕录制权限。请从本仓库核对下载来源和校验值，遵循设备的安全策略。
 
 ## 连接两台电脑
 
@@ -53,6 +53,10 @@ Mac 端根据系统提示授予屏幕录制权限。Windows 按 Esc 退出全屏
 
 ## 更新与隐私
 
-两端点击「获取更新」可打开最新发布页。关闭旧版后，Mac 替换应用，Windows 重新运行安装包即可保留本机配对。Windows 安装包只为当前用户安装，不添加开机启动项。可在系统应用列表中卸载。
+**从 0.9.0 或更早版本升级**需要手动安装一次。退出旧版后，Mac 将对应架构的应用替换到原位置，Windows 安装版运行安装包，便携版替换原 EXE。Windows 安装包只为当前用户安装。
+
+**从 0.9.1 起**，两端启动约 12 秒后检查一次 GitHub 上的签名清单，之后每 6 小时检查一次。没有新版时不弹窗。看到「有新版本」或点击「检查更新」，确认后才下载本机所需的完整更新包。校验通过后，程序原位替换并重启。Windows 安装版和便携版都更新原 EXE，保留配对文件。Mac 重启后需重新配对。程序不会自动开启共享、终端或截图权限。
+
+请在配对、投屏和终端会话结束后更新。下载过程中开始共享时，本次安装会暂缓。网络失败或校验不通过时，当前版本继续可用。可在 Mac 应用菜单或右击 Windows 窗口标题栏关闭「自动检查更新」，也可从同一菜单打开 GitHub 发布页。
 
 公开包不含预配对信息。Windows 使用当前用户的系统数据保护保存配对。请勿在公开反馈中附带配对码、配对文件、HTTP 鉴权令牌、窗口内容或原始日志。
