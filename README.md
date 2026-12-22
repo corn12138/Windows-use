@@ -4,7 +4,8 @@ Windows 笔记本可以作为 Mac 的扩展屏，也可以主动共享应用、�
 
 | 设备 | 下载 | 要求 |
 | --- | --- | --- |
-| Mac | [下载 Windows-use.app 压缩包](https://github.com/corn12138/Windows-use/releases/latest/download/Windows-use-Mac-universal.zip) | macOS 14 或更高，Apple 芯片或 Intel |
+| Mac（Apple 芯片） | [下载 Apple Silicon 专版](https://github.com/corn12138/Windows-use/releases/latest/download/Windows-use-Mac-Apple-Silicon.zip) | macOS 14 或更高，M1 / M2 / M3 / M4 等 Apple 芯片 (`arm64`) |
+| Mac（Intel 芯片） | [下载 Intel 专版](https://github.com/corn12138/Windows-use/releases/latest/download/Windows-use-Mac-Intel.zip) | macOS 14 或更高，Intel 处理器 (`x86_64`) |
 | Windows | [下载 x64 安装包](https://github.com/corn12138/Windows-use/releases/latest/download/Windows-use-Setup-x64.exe) · [便携版](https://github.com/corn12138/Windows-use/releases/latest/download/Windows-use.exe) | Windows 11 x64，需标准媒体组件 |
 
 [最新版本](https://github.com/corn12138/Windows-use/releases/latest) · [SHA-256 校验值](https://github.com/corn12138/Windows-use/releases/latest/download/SHA256SUMS.txt)
