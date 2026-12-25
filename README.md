@@ -2,15 +2,15 @@
 
 把 Windows 电脑用作 Mac 的第二块屏幕，同时让 AI 验收 Windows 应用。你可以把编辑器拖到扩展屏上，AI 在后台给选定的测试窗口填表、点击并核对结果。需要操作 Windows 时按 Esc，回到扩展屏后继续原来的工作。
 
-## 下载 0.10.4
+## 下载 0.10.5
 
 | 平台 | 安装包 | 系统要求 |
 | --- | --- | --- |
-| Mac · Apple 芯片 | [Apple Silicon 版](https://github.com/corn12138/Windows-use/releases/download/v0.10.4/Windows-use-Mac-Apple-Silicon.zip) | macOS 14 及以上，arm64 |
-| Mac · Intel | [Intel 版](https://github.com/corn12138/Windows-use/releases/download/v0.10.4/Windows-use-Mac-Intel.zip) | macOS 14 及以上，x86_64 |
-| Windows | [x64 安装包](https://github.com/corn12138/Windows-use/releases/download/v0.10.4/Windows-use-Setup-x64.exe) · [便携版](https://github.com/corn12138/Windows-use/releases/download/v0.10.4/Windows-use.exe) | Windows 11 x64，含标准媒体组件 |
+| Mac · Apple 芯片 | [Apple Silicon 版](https://github.com/corn12138/Windows-use/releases/download/v0.10.5/Windows-use-Mac-Apple-Silicon.zip) | macOS 14 及以上，arm64 |
+| Mac · Intel | [Intel 版](https://github.com/corn12138/Windows-use/releases/download/v0.10.5/Windows-use-Mac-Intel.zip) | macOS 14 及以上，x86_64 |
+| Windows | [x64 安装包](https://github.com/corn12138/Windows-use/releases/download/v0.10.5/Windows-use-Setup-x64.exe) · [便携版](https://github.com/corn12138/Windows-use/releases/download/v0.10.5/Windows-use.exe) | Windows 11 x64，含标准媒体组件 |
 
-[版本说明](https://github.com/corn12138/Windows-use/releases/tag/v0.10.4) · [SHA-256 校验值](https://github.com/corn12138/Windows-use/releases/download/v0.10.4/SHA256SUMS.txt)
+[版本说明](https://github.com/corn12138/Windows-use/releases/tag/v0.10.5) · [SHA-256 校验值](https://github.com/corn12138/Windows-use/releases/download/v0.10.5/SHA256SUMS.txt)
 
 首次从 0.9.x 升级时请更新两端，再重新配对一次。Mac 公开包采用临时签名，未经 Apple 公证。Windows EXE 未做 Authenticode 签名。请核对来源、校验值并遵循设备的安全策略。
 
@@ -54,7 +54,7 @@
 | `qa_observe`、`qa_act` | 读最新快照，按控件键和唯一请求编号操作。核对 `verified` 后，再独立读回控件或业务记录 |
 | `qa_screenshot` | 在 Windows 单独开启截图后，读取允许共享的前台应用。焦点、尺寸或标题变化后需重新观察 |
 | `qa_terminal` | 仅在「应用和终端」下，用普通用户权限运行 PowerShell。单行最多 4096 个字符，最长 120 秒。按任务编号查询或取消 |
-| `qa_file` | 在 Workspace 内读写测试文件，单个文件上限 16 MiB |
+| `qa_file` | 在 Workspace 内读写测试文件，单个文件写入上限约 1.5 MiB，读取上限 16 MiB |
 
 `dispatched` 仅表示已发送。收到 `unknown` 或 `unverified` 应先重新观察，避免重复提交。连接恢复不会自动重发输入、点击或命令。
 
