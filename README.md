@@ -2,15 +2,15 @@
 
 把 Windows 电脑用作 Mac 的第二块屏幕，同时让 AI 验收 Windows 应用。你可以把编辑器拖到扩展屏上，AI 在后台给选定的测试窗口填表、点击并核对结果。需要操作 Windows 时按 Esc，回到扩展屏后继续原来的工作。
 
-## 下载 0.10.5
+## 下载 0.10.6
 
 | 平台 | 安装包 | 系统要求 |
 | --- | --- | --- |
-| Mac · Apple 芯片 | [Apple Silicon 版](https://github.com/corn12138/Windows-use/releases/download/v0.10.5/Windows-use-Mac-Apple-Silicon.zip) | macOS 14 及以上，arm64 |
-| Mac · Intel | [Intel 版](https://github.com/corn12138/Windows-use/releases/download/v0.10.5/Windows-use-Mac-Intel.zip) | macOS 14 及以上，x86_64 |
-| Windows | [x64 安装包](https://github.com/corn12138/Windows-use/releases/download/v0.10.5/Windows-use-Setup-x64.exe) · [便携版](https://github.com/corn12138/Windows-use/releases/download/v0.10.5/Windows-use.exe) | Windows 11 x64，含标准媒体组件 |
+| Mac · Apple 芯片 | [Apple Silicon 版](https://github.com/corn12138/Windows-use/releases/download/v0.10.6/Windows-use-Mac-Apple-Silicon.zip) | macOS 14 及以上，arm64 |
+| Mac · Intel | [Intel 版](https://github.com/corn12138/Windows-use/releases/download/v0.10.6/Windows-use-Mac-Intel.zip) | macOS 14 及以上，x86_64 |
+| Windows | [x64 安装包](https://github.com/corn12138/Windows-use/releases/download/v0.10.6/Windows-use-Setup-x64.exe) · [便携版](https://github.com/corn12138/Windows-use/releases/download/v0.10.6/Windows-use.exe) | Windows 11 x64，含标准媒体组件 |
 
-[版本说明](https://github.com/corn12138/Windows-use/releases/tag/v0.10.5) · [SHA-256 校验值](https://github.com/corn12138/Windows-use/releases/download/v0.10.5/SHA256SUMS.txt)
+[版本说明](https://github.com/corn12138/Windows-use/releases/tag/v0.10.6) · [SHA-256 校验值](https://github.com/corn12138/Windows-use/releases/download/v0.10.6/SHA256SUMS.txt)
 
 首次从 0.9.x 升级时请更新两端，再重新配对一次。Mac 公开包采用临时签名，未经 Apple 公证。Windows EXE 未做 Authenticode 签名。请核对来源、校验值并遵循设备的安全策略。
 
