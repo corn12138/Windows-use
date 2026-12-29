@@ -2,15 +2,15 @@
 
 把 Windows 电脑用作 Mac 的第二块屏幕，同时让 AI 验收 Windows 应用。你可以把编辑器拖到扩展屏上，AI 在后台给选定的测试窗口填表、点击并核对结果。需要操作 Windows 时按 Esc，回到扩展屏后继续原来的工作。
 
-## 下载 0.10.8
+## 下载 0.10.9
 
 | 平台 | 安装包 | 系统要求 |
 | --- | --- | --- |
-| Mac · Apple 芯片 | [Apple Silicon 版](https://github.com/corn12138/Windows-use/releases/download/v0.10.8/Windows-use-Mac-Apple-Silicon.zip) | macOS 14 及以上，arm64 |
-| Mac · Intel | [Intel 版](https://github.com/corn12138/Windows-use/releases/download/v0.10.8/Windows-use-Mac-Intel.zip) | macOS 14 及以上，x86_64 |
-| Windows | [x64 安装包](https://github.com/corn12138/Windows-use/releases/download/v0.10.8/Windows-use-Setup-x64.exe) · [便携版](https://github.com/corn12138/Windows-use/releases/download/v0.10.8/Windows-use.exe) | Windows 11 x64，含标准媒体组件 |
+| Mac · Apple 芯片 | [Apple Silicon 版](https://github.com/corn12138/Windows-use/releases/download/v0.10.9/Windows-use-Mac-Apple-Silicon.zip) | macOS 14 及以上，arm64 |
+| Mac · Intel | [Intel 版](https://github.com/corn12138/Windows-use/releases/download/v0.10.9/Windows-use-Mac-Intel.zip) | macOS 14 及以上，x86_64 |
+| Windows | [x64 安装包](https://github.com/corn12138/Windows-use/releases/download/v0.10.9/Windows-use-Setup-x64.exe) · [便携版](https://github.com/corn12138/Windows-use/releases/download/v0.10.9/Windows-use.exe) | Windows 11 x64，含标准媒体组件 |
 
-[版本说明](https://github.com/corn12138/Windows-use/releases/tag/v0.10.8) · [SHA-256 校验值](https://github.com/corn12138/Windows-use/releases/download/v0.10.8/SHA256SUMS.txt)
+[版本说明](https://github.com/corn12138/Windows-use/releases/tag/v0.10.9) · [SHA-256 校验值](https://github.com/corn12138/Windows-use/releases/download/v0.10.9/SHA256SUMS.txt)
 
 首次从 0.9.x 升级时请更新两端，再重新配对一次。Mac 公开包采用临时签名，未经 Apple 公证。Windows EXE 未做 Authenticode 签名。请核对来源、校验值并遵循设备的安全策略。
 
@@ -39,11 +39,19 @@
 
 ## 在 Codex 右侧看 Windows 画面
 
-1. 将 Mac 和 Windows 都更新到 0.10.8 或更高版本。打开 Mac 端，重新加载 Codex 的 `windows-qa` MCP 服务。首次使用请先按下文接入 Agent。
-2. 在 Windows 勾选「允许 Mac 实时预览前台应用、截图和按图点击」，再点「应用调试」或「应用和终端」。将要查看的普通应用切到前台。**切换前台应用也会切换共享的画面**，请先收起私人窗口。
-3. 在支持 MCP Apps 的 Codex 桌面端，让 AI 检查 Windows 连接。调用 `qa_status` 时会打开或复用右侧的 **Windows Screen**。关闭面板或断线重连后，用 `qa_screen` 重新打开。
+1. 将 Mac 和 Windows 都更新到 0.10.9，打开 Mac 端，重新加载 Codex 的 `windows-qa` MCP 服务。首次使用请先按下文接入 Agent。
+2. 在 Windows 上结束正在运行的调试，按下表选择共享范围。**先收起私人窗口和通知。**
+3. 点「应用调试」或「应用和终端」。在支持 MCP Apps 的 Codex 桌面端，让 AI 检查 Windows 连接。调用 `qa_status` 会打开或复用右侧的 **Windows Screen**，关闭面板或断线重连后可用 `qa_screen` 重新打开。
 
-侧栏只读，显示前台窗口的内容区。可见时约每半秒刷新一次，支持暂停、刷新和放大。隐藏或暂停面板会停止取图。固定后台窗口、扩展屏在前台、受保护内容和无法完成安全检查的窗口不提供预览。预览不会更新按图点击所需的截图。需要撤销截图权限时，请在 Windows 结束调试并取消勾选。
+| Windows 上的选择 | 右侧画面和 AI 权限 |
+| --- | --- |
+| 两项都不勾选 | 只通过控件调试应用，不提供图像 |
+| 勾选「允许 Mac 实时预览前台应用、截图和按图点击」 | 预览普通前台应用的内容区。切换应用后，画面随之切换 |
+| 再勾选「同时允许主屏预览和 AI 整屏截图（含通知）」 | 预览 Windows 主显示器，包含桌面、任务栏、普通窗口、弹窗和鼠标指针。允许 AI 按需读取主屏截图。副屏不在范围内 |
+
+主屏授权默认关闭。启用时，Windows 右上角的红色停止条会显示「主屏已授权」。**暂停或关闭侧栏只停止自动取图，AI 仍可按需截图。** 要撤销本次共享，在 Windows 点「结束调试」。再次调试需要重新勾选主屏选项。
+
+侧栏只读，约每半秒请求一帧，支持暂停、刷新和放大。预览和主屏截图上限为 960 × 720，实际速度和清晰度取决于窗口数量、内容及网络。固定后台窗口、显示 Mac 扩展屏或遇到受保护的内容时，主屏画面可能暂停或局部遮黑。请勿依赖自动遮挡隐藏私人内容。
 
 ## 让 AI 验收 Windows 应用
 
@@ -63,6 +71,7 @@
 | `qa_status` | 查看连接和权限，自动打开预览。传 `{"screen":false}` 可停止当前会话的预览 |
 | `qa_screen` | 重新打开 Windows Screen 只读侧栏 |
 | `qa_observe`、`qa_act` | 读最新快照，按控件键和唯一请求编号操作。核对 `verified` 后，再独立读回控件或业务记录 |
+| `qa_screen_snapshot` | 主屏已授权时，按需读取一张主屏 PNG。整屏图片可能进入 AI 对话，仅供查看。按图点击仍需重新获取前台窗口截图 |
 | `qa_screenshot` | 在 Windows 单独开启截图后，读取允许共享的前台应用。焦点、尺寸或标题变化后需重新观察 |
 | `qa_terminal` | 仅在「应用和终端」下，用普通用户权限运行 PowerShell。单行最多 4096 个字符。长任务可按任务编号查询或取消，也可在 Windows 点「停止当前命令」 |
 | `qa_file` | 在 Workspace 内读写测试文件，单个文件写入上限约 1.5 MiB，读取上限 16 MiB |
