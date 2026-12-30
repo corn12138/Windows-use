@@ -2,15 +2,15 @@
 
 把 Windows 电脑用作 Mac 的第二块屏幕，同时让 AI 验收 Windows 应用。你可以把 Mac 编辑器拖到扩展屏上，用 Windows 的键盘、鼠标和触摸板编辑文档。AI 可以同时在后台给选定的 Windows 测试窗口填表、点击并核对结果。需要操作 Windows 时按 Esc，回到扩展屏后继续原来的工作。
 
-## 下载 0.10.10
+## 下载 0.10.11
 
 | 平台 | 安装包 | 系统要求 |
 | --- | --- | --- |
-| Mac · Apple 芯片 | [Apple Silicon 版](https://github.com/corn12138/Windows-use/releases/download/v0.10.10/Windows-use-Mac-Apple-Silicon.zip) | macOS 14 及以上，arm64 |
-| Mac · Intel | [Intel 版](https://github.com/corn12138/Windows-use/releases/download/v0.10.10/Windows-use-Mac-Intel.zip) | macOS 14 及以上，x86_64 |
-| Windows | [x64 安装包](https://github.com/corn12138/Windows-use/releases/download/v0.10.10/Windows-use-Setup-x64.exe) · [便携版](https://github.com/corn12138/Windows-use/releases/download/v0.10.10/Windows-use.exe) | Windows 11 x64，含标准媒体组件 |
+| Mac · Apple 芯片 | [Apple Silicon 版](https://github.com/corn12138/Windows-use/releases/download/v0.10.11/Windows-use-Mac-Apple-Silicon.zip) | macOS 14 及以上，arm64 |
+| Mac · Intel | [Intel 版](https://github.com/corn12138/Windows-use/releases/download/v0.10.11/Windows-use-Mac-Intel.zip) | macOS 14 及以上，x86_64 |
+| Windows | [x64 安装包](https://github.com/corn12138/Windows-use/releases/download/v0.10.11/Windows-use-Setup-x64.exe) · [便携版](https://github.com/corn12138/Windows-use/releases/download/v0.10.11/Windows-use.exe) | Windows 11 x64，含标准媒体组件 |
 
-[版本说明](https://github.com/corn12138/Windows-use/releases/tag/v0.10.10) · [SHA-256 校验值](https://github.com/corn12138/Windows-use/releases/download/v0.10.10/SHA256SUMS.txt)
+[版本说明](https://github.com/corn12138/Windows-use/releases/tag/v0.10.11) · [SHA-256 校验值](https://github.com/corn12138/Windows-use/releases/download/v0.10.11/SHA256SUMS.txt)
 
 首次从 0.9.x 升级时请更新两端，再重新配对一次。Mac 公开包采用临时签名，未经 Apple 公证。Windows EXE 未做 Authenticode 签名。请核对来源、校验值并遵循设备的安全策略。
 
@@ -39,8 +39,8 @@
 
 ### 用 Windows 键鼠控制 Mac 扩展屏（试用）
 
-1. 两端都升级到 0.10.10。点「全屏扩展」，等画面出现。先在 Mac 上把要操作的应用窗口完整拖到扩展屏内。
-2. 在 Windows 把鼠标移到画面顶部，点「控制 Mac」或按 **Ctrl+Alt+F10**。在 Mac 的 Windows-use 主窗口核对请求。首次使用需在系统设置的「辅助功能」中允许当前应用，回到应用点「仅允许本次」。只观看时无需授权。
+1. 两端都升级到 0.10.11。点「全屏扩展」，等画面出现。先在 Mac 上把要操作的应用窗口完整拖到扩展屏内。
+2. 在 Windows 已激活的全屏画面内单击即可申请控制（双击仍切换全屏，首次单击只申请不穿透），窗口模式或重新申请时点顶部「控制 Mac」或按 **Ctrl+Alt+F10**。在 Mac 的 Windows-use 主窗口或菜单栏核对请求。首次使用需按系统版本在「隐私与安全性」的「系统与App保护覆盖」（macOS 27.3 及以上）或「辅助功能」中允许当前应用，回到应用点「仅允许本次」。只观看时无需授权。
 3. **先点一下扩展屏里的目标窗口**，再用 Windows 键盘打字。可以用中文输入法选词，按 Ctrl+S 保存，用鼠标拖选、双击、右击，或用触摸板双指滚动。Ctrl+C 和 Ctrl+V 使用 Mac 剪贴板。两台电脑不自动同步剪贴板。
 4. 按 F10 打开控制菜单，可向 Mac 发送 Esc 或终端中断键 Ctrl+C。直接按 Esc 会回到 Windows。点「停止控制」可继续观看。Mac 可从主窗口或菜单栏收回控制。
 
@@ -48,7 +48,7 @@
 
 ## 在 Codex 右侧看 Windows 画面
 
-1. 将 Mac 和 Windows 都更新到 0.10.10，打开 Mac 端，重新加载 Codex 的 `windows-qa` MCP 服务。首次使用请先按下文接入 Agent。
+1. 将 Mac 和 Windows 都更新到 0.10.11，打开 Mac 端，重新加载 Codex 的 `windows-qa` MCP 服务。首次使用请先按下文接入 Agent。
 2. 在 Windows 上结束正在运行的调试，按下表选择共享范围。**先收起私人窗口和通知。**
 3. 点「应用调试」或「应用和终端」。在支持 MCP Apps 的 Codex 桌面端，让 AI 检查 Windows 连接。调用 `qa_status` 会打开或复用右侧的 **Windows Screen**，关闭面板或断线重连后可用 `qa_screen` 重新打开。
 
